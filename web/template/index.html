@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Groupie Tracker - Tri</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+    }
+
+    header {
+        margin-bottom: 20px;
+    }
+
+    h1 {
+        margin-bottom: 15px;
+    }
+
+    input#search {
+        padding: 8px;
+        width: 100%;
+        max-width: 400px;
+        border-radius: 12px;
+        border: 1px solid #ccc;
+        margin-bottom: 20px;
+    }
+
+    /* Liste des catégories */
+    .tri-categories {
+        margin-top: 10px;
+        max-width: 30%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 12px;
+        background-color: #f9f9f9;
+    }
+
+    /* Titre de personnalisation */
+    .tri-title {
+        font-weight: bold;
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    .tri-category {
+        cursor: pointer;
+        padding: 8px;
+        border-radius: 8px;
+        transition: background-color 0.2s;
+        margin-bottom: 5px;
+        background-color: #e8e8e8;
+    }
+
+    .tri-category:hover {
+        background-color: #dcdcdc;
+    }
+
+    /* Contenu des checkboxes */
+    .tri-content {
+        display: none;
+        margin-top: 5px;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        background-color: #f0f0f0;
+    }
+
+    .tri-content label {
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    main {
+        margin-top: 20px;
+    }
+
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Groupie Tracker</h1>
+    <input type="text" id="search" placeholder="Rechercher un artiste..." />
+</header>
+
+<main>
+    <div class="tri-categories">
+        <div class="tri-title">Personnalisation de recherche</div>
+
+        <div class="tri-category" onclick="toggleElement('triArtiste')">Artistes</div>
+        <div class="tri-content" id="triArtiste">
+            <label><input type="checkbox" id="showImage" checked> Afficher image</label>
+            <label><input type="checkbox" id="showYear" checked> Année de début</label>
+            <label><input type="checkbox" id="showMembers" checked> Membres</label>
+            <label><input type="checkbox" id="showFirstAlbum" checked> Date premier album</label>
+            <label><input type="checkbox" id="showRecentAlbum" checked> Date album récent</label>
+        </div>
+
+        <div class="tri-category" onclick="toggleElement('triLocation')">Locations</div>
+        <div class="tri-content" id="triLocation">
+            <label><input type="checkbox" id="showVenue" checked> Lieu du concert</label>
+            <label><input type="checkbox" id="showCity" checked> Ville</label>
+        </div>
+
+        <div class="tri-category" onclick="toggleElement('triDate')">Dates</div>
+        <div class="tri-content" id="triDate">
+            <label><input type="checkbox" id="showConcertDate" checked> Date du concert</label>
+            <label><input type="checkbox" id="showTicketInfo" checked> Infos billets</label>
+        </div>
+
+        <div class="tri-category" onclick="toggleElement('triRelation')">Relation</div>
+        <div class="tri-content" id="triRelation">
+            <label><input type="checkbox" id="showRelatedArtists" checked> Artistes liés</label>
+            <label><input type="checkbox" id="showRelatedConcerts" checked> Concerts liés</label>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2025 Groupie Tracker</p>
+</footer>
+
+<script>
+function toggleElement(id) {
+    const el = document.getElementById(id);
+    el.style.display = (el.style.display === "block") ? "none" : "block";
+}
+</script>
+
+</body>
+</html>
