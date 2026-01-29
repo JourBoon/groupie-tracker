@@ -1,0 +1,235 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #fff;
+  padding: 2rem;
+}
+
+.back-btn {
+  display: inline-block;
+  padding: 0.7rem 1.5rem;
+  background: rgba(0, 229, 255, 0.2);
+  color: #00e5ff;
+  text-decoration: none;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
+  border: 1px solid #00e5ff;
+}
+
+.back-btn:hover {
+  background: rgba(0, 229, 255, 0.3);
+  transform: translateX(-5px);
+}
+
+h1 {
+  text-align: center;
+  font-size: 2.8rem;
+  letter-spacing: 2px;
+  margin-bottom: 2rem;
+  color: #00e5ff;
+}
+
+#artist-details {
+  max-width: 1000px;
+  margin: auto;
+  padding: 2rem;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 15px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+}
+
+#artist-info {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 2px solid rgba(0, 229, 255, 0.2);
+}
+
+#artist-info img {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
+  transition: transform 0.3s ease;
+}
+
+#artist-info img:hover {
+  transform: scale(1.05);
+}
+
+#artist-info h3 {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+  color: #ffcc70;
+}
+
+.artist-meta {
+  font-size: 1rem;
+  margin: 0.5rem 0;
+  color: #ddd;
+  opacity: 0.9;
+}
+
+h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: #00e5ff;
+  text-align: center;
+}
+
+.concerts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.concert-card {
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 12px;
+  padding: 1.2rem;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(0, 229, 255, 0.2);
+}
+
+.concert-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 229, 255, 0.3);
+  border-color: #00e5ff;
+}
+
+.concert-location {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.location-icon {
+  font-size: 1.3rem;
+}
+
+.concert-location strong {
+  color: #ffcc70;
+}
+
+.date-count {
+  display: inline-block;
+  background: rgba(0, 229, 255, 0.2);
+  color: #00e5ff;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  margin-bottom: 0.8rem;
+  font-weight: bold;
+}
+
+.dates-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.date-badge {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.date-badge.more {
+  background: rgba(255, 204, 112, 0.2);
+  color: #ffcc70;
+  font-weight: bold;
+}
+
+.error {
+  text-align: center;
+  color: #ff6b6b;
+  font-size: 1.2rem;
+  padding: 2rem;
+}
+
+.no-concerts {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  padding: 2rem;
+  font-size: 1.1rem;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .concerts-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  h1 {
+    font-size: 2rem;
+  }
+  
+  #artist-info img {
+    width: 200px;
+    height: 200px;
+  }
+}
+
+@media (max-width: 500px) {
+  body {
+    padding: 1rem;
+  }
+  
+  #artist-details {
+    padding: 1rem;
+  }
+  
+  .dates-list {
+    flex-direction: column;
+  }
+}
+
+  #artist-info img {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+.info-section {
+  margin-top: 1.8rem;
+}
+
+.info-list {
+  margin-top: 0.8rem;
+  list-style: none;
+  padding-left: 0;
+  min-height: 40px;
+}
+
+.info-list li {
+  background: rgba(0, 0, 0, 0.45);
+  margin-bottom: 0.6rem;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  color: #ffffff;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+}
+
+
+.info-list li:hover {
+  transform: translateX(6px);
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.6);
+}

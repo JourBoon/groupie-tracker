@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{.Artist.Name}} - Groupie Tracker</title>
+  <link rel="stylesheet" href="/css/artist.css" />
+</head>
+<body>
+  <a href="/" class="back-btn">← Retour</a>
+  <h1>Détails de l'artiste</h1>
+
+  <div id="artist-details">
+    <div id="artist-info">
+      <img src="{{.Artist.Image}}" alt="{{.Artist.Name}}" />
+      <h3>{{.Artist.Name}}</h3>
+      <p class="artist-meta">🎤 Membres: {{range $i, $m := .Artist.Members}}{{if $i}}, {{end}}{{$m}}{{end}}</p>
+      <p class="artist-meta">📅 Année de création: {{.Artist.CreationDate}}</p>
+      <p class="artist-meta">💿 Premier album: {{.Artist.FirstAlbum}}</p>
+    </div>
+
+    <div class="info-section">
+      <h2>📍 Concerts & Tournées</h2>
+      <div class="concerts-grid">
+        {{range .Concerts}}
+        <div class="concert-card">
+          <div class="concert-location">
+            <span class="location-icon">📍</span>
+            <strong>{{.Location}}</strong>
+          </div>
+          <div class="concert-dates">
+            <span class="date-count">{{.Count}} concert{{if gt .Count 1}}s{{end}}</span>
+            <div class="dates-list">
+              {{range $i, $date := .Dates}}
+                {{if lt $i 3}}
+                <span class="date-badge">{{$date}}</span>
+                {{end}}
+              {{end}}
+              {{if gt .Count 3}}
+              <span class="date-badge more">+{{subtract .Count 3}} autres</span>
+              {{end}}
+            </div>
+          </div>
+        </div>
+        {{else}}
+        <p class="no-concerts">Aucun concert prévu</p>
+        {{end}}
+      </div>
+    </div>
+  </div>
+</body>
+</html>

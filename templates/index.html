@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Groupie Tracker</title>
+  <link rel="stylesheet" href="/css/index.css" />
+</head>
+<body>
+  <header>
+    <h1>🎵 Groupie Tracker</h1>
+    <div class="search-sort-container">
+      <form action="/" method="get" class="search-form">
+        <div class="search-container">
+          <input type="text" name="search" placeholder="Rechercher un artiste ou membre..." value="{{.Query}}" />
+          <input type="hidden" name="sort" value="{{.Sort}}" />
+          <button type="submit" class="search-btn">🔍</button>
+        </div>
+      </form>
+      
+      <div class="sort-buttons">
+        <a href="/?sort=alpha-asc{{if .Query}}&search={{.Query}}{{end}}" class="sort-btn {{if eq .Sort "alpha-asc"}}active{{end}}">A → Z</a>
+        <a href="/?sort=alpha-desc{{if .Query}}&search={{.Query}}{{end}}" class="sort-btn {{if eq .Sort "alpha-desc"}}active{{end}}">Z → A</a>
+        <a href="/?sort=creation-asc{{if .Query}}&search={{.Query}}{{end}}" class="sort-btn {{if eq .Sort "creation-asc"}}active{{end}}">Plus anciens</a>
+        <a href="/?sort=creation-desc{{if .Query}}&search={{.Query}}{{end}}" class="sort-btn {{if eq .Sort "creation-desc"}}active{{end}}">Plus récents</a>
+        {{if or .Query .Sort}}
+        <a href="/" class="sort-btn reset">✖ Réinitialiser</a>
+        {{end}}
+      </div>
+    </div>
+  </header>
+
+  <section class="artists-section">
+    <h2>Artistes ({{.TotalCount}})</h2>
+    <div class="artists-grid">
+      {{range .Artists}}
+      <div class="card">
+        <a href="/artist?id={{.ID}}">
+          <img src="{{.Image}}" alt="{{.Name}}" class="artist-image"/>
+          <div class="artist-info">
+            <div class="artist-name">{{.Name}}</div>
+            <div class="artist-meta">📅 {{.CreationDate}}</div>
+          </div>
+        </a>
+      </div>
+      {{else}}
+      <p class="no-results">Aucun artiste trouvé</p>
+      {{end}}
+    </div>
+  </section>
+
+  <footer>
+    <p>Groupie Tracker © 2026</p>
+  </footer>
+</body>
+</html>
